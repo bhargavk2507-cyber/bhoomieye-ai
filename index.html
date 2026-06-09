@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BhoomiEye AI - Smart Vision for Smart Farming</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <div class="phone-wrapper">
+        <div class="phone-case">
+            
+            <!-- ONBOARDING SPLASH LAUNCH SCREEN -->
+            <div id="splash-screen" class="splash-screen">
+                <div class="splash-content">
+                    <div class="splash-logo-container">
+                        <img src="app-icon.jpg" alt="BhoomiEye AI Logo" class="splash-app-icon">
+                    </div>
+                    <h1 class="splash-title">BhoomiEye AI</h1>
+                    <p class="splash-tagline" data-key="splash_slogan">Smart Vision for Smart Farming</p>
+                    
+                    <div class="splash-lang-box">
+                        <i class="fa-solid fa-language splash-lang-icon"></i>
+                        <select id="splash-lang-select" class="soil-select">
+                            <option value="en">English (English)</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                            <option value="bn">বাংলা (Bengali)</option>
+                            <option value="te">తెలుగు (Telugu)</option>
+                            <option value="ta">தமிழ் (Tamil)</option>
+                            <option value="mr">मराठी (Marathi)</option>
+                            <option value="gu">ગુજરાતી (Gujarati)</option>
+                            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                            <option value="ml">മലയാളം (Malayalam)</option>
+                            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                            <option value="as">অসমীয়া (Assamese)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="btn-enter-app" class="btn btn-accent btn-block">
+                        <span data-key="splash_btn">Start Farming / खेती शुरू करें</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Android Status Bar -->
+            <div class="status-bar">
+                <span class="status-time" id="status-time">09:41</span>
+                <div class="status-icons">
+                    <span class="network-status"><i class="fa-solid fa-signal"></i></span>
+                    <span class="wifi-status" id="wifi-status-icon"><i class="fa-solid fa-wifi"></i></span>
+                    <span class="battery-status"><i class="fa-solid fa-battery-three-quarters"></i> 85%</span>
+                </div>
+            </div>
+
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="header-main">
+                    <div class="app-logo" id="header-app-logo" style="cursor: pointer;">
+                        <img src="app-icon.jpg" alt="BhoomiEye Logo" class="logo-image-header">
+                        <div>
+                            <h1>BhoomiEye AI</h1>
+                            <span id="app-subtitle" class="translated-text" data-key="tagline">Smart Farmer Assistant</span>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button id="theme-toggle" class="header-btn" title="Toggle Dark/Light Mode">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                        <button id="btn-header-saved" class="header-btn" title="View Saved Reports">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </button>
+                        <button id="btn-header-settings" class="header-btn" title="App Settings">
+                            <i class="fa-solid fa-gear"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="offline-bar" class="offline-banner hidden">
+                    <i class="fa-solid fa-wifi-slash"></i> <span data-key="offline_banner">Working Offline Mode</span>
+                </div>
+            </header>
+
+            <!-- Main Scrollport -->
+            <main class="app-content">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard-screen" class="view-screen">
+                    <!-- Weather banner -->
+                    <div class="weather-alert-card">
+                        <div class="weather-info">
+                            <div class="temp-block">
+                                <i class="fa-solid fa-cloud-sun-rain weather-icon"></i>
+                                <div>
+                                    <span class="temp">32°C</span>
+                                    <span class="weather-desc" data-key="weather_scattered">Scattered Showers</span>
+                                </div>
+                            </div>
+                            <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-key="weather_loc">Bhopal, MP</span></span>
+                        </div>
+                        <div class="alert-banner warning">
+                            <div class="alert-title">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <strong data-key="alert_title">Rain Alert (Next 4 Hours)</strong>
+                            </div>
+                            <p data-key="alert_desc" class="alert-body">Heavy rain expected. Postpone fertilizer spraying & secure harvested crop piles.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Scanner Banner Card -->
+                    <div class="dashboard-card quick-scanner-banner" id="dash-quick-scan-btn" style="cursor: pointer;">
+                        <div class="quick-scan-left">
+                            <i class="fa-solid fa-eye-dropper scan-banner-icon"></i>
+                            <div>
+                                <h3 data-key="dash_quick_scan_title" style="color:var(--emerald-green); font-weight:800; font-size:15px; margin-bottom:2px;">AI Crop Disease Scanner</h3>
+                                <p data-key="dash_quick_scan_desc" style="font-size:11px; color:var(--text-sub); line-height:1.4;">Scan leaf symptoms or upload crop photos to get instant treatment solutions.</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right scan-banner-arrow" style="color:var(--emerald-green); font-size:16px;"></i>
+                    </div>
+
+                    <!-- Farming Performance Score -->
+                    <div class="dashboard-card score-card">
+                        <h3 data-key="dash_perf_score">Farming Performance Score</h3>
+                        <div class="score-container">
+                            <div class="score-ring">
+                                <svg width="120" height="120" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" class="ring-bg"></circle>
+                                    <circle cx="60" cy="60" r="50" class="ring-val" stroke-dasharray="314" stroke-dashoffset="62"></circle>
+                                </svg>
+                                <div class="score-text">
+                                    <span class="number">80</span>
+                                    <span class="label" data-key="score_good">Good</span>
+                                </div>
+                            </div>
+                            <div class="score-insights">
+                                <p data-key="score_tip"><i class="fa-solid fa-circle-info text-primary"></i> Score is up 5%! Water efficiency is high, but check tomato plants for early leaf spots.</p>
+                                <div class="score-badges">
+                                    <span class="badge success"><i class="fa-solid fa-droplet"></i> Water: Opt</span>
+                                    <span class="badge warning"><i class="fa-solid fa-leaf"></i> Disease: Low</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon primary"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div class="metric-data">
+                                <span class="m-val">88%</span>
+                                <span class="m-label" data-key="metric_crop_health">Crop Health</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon success"><i class="fa-solid fa-seedling"></i></div>
+                            <div class="metric-data">
+                                <span class="m-val">pH 6.4</span>
+                                <span class="m-label" data-key="metric_soil_ph">Soil pH</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon info"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="metric-data">
+                                <span class="m-val">52%</span>
+                                <span class="m-label" data-key="metric_soil_moist">Moisture</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon accent"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="metric-data">
+                                <span class="m-val">+12%</span>
+                                <span class="m-label" data-key="metric_yield">Est. Yield</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 data-key="dash_yield_trend">Estimated Yield & Profits</h3>
+                            <span class="chart-period" data-key="dash_seasonal">Seasonal</span>
+                        </div>
+                        <div class="chart-container">
+                            <div class="yield-chart-bar" style="--val: 45%;">
+                                <div class="chart-bar-fill"></div>
+                                <span class="chart-label">Rabi '24</span>
+                            </div>
+                            <div class="yield-chart-bar" style="--val: 70%;">
+                                <div class="chart-bar-fill"></div>
+                                <span class="chart-label">Kharif '25</span>
+                            </div>
+                            <div class="yield-chart-bar active" style="--val: 90%;">
+                                <div class="chart-bar-fill"></div>
+                                <span class="chart-label">Kharif '26 (Est)</span>
+                            </div>
+                        </div>
+                        <div class="profit-highlight">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                            <div>
+                                <span class="p-num">₹1,45,200</span>
+                                <span class="p-label" data-key="dash_projected_profit">Predicted Net Profit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI tips -->
+                    <div class="dashboard-card advice-card">
+                        <div class="advice-header">
+                            <i class="fa-solid fa-microchip-ai"></i>
+                            <h3 data-key="ai_advice_title">BhoomiEye Smart Tip</h3>
+                        </div>
+                        <p id="dynamic-advice" data-key="ai_advice_text">Soil moisture level is optimal. Start planting seeds in Zone B tomorrow morning between 6:00 AM and 9:00 AM for maximum seed emergence.</p>
+                    </div>
+                </section>
+
+                <!-- 2. AI SCANNER VIEW -->
+                <section id="scanner-screen" class="view-screen active">
+                    <div class="scanner-container">
+                        <!-- Camera Viewport with eye SVG overlay -->
+                        <div class="camera-viewport" id="camera-viewport">
+                            <div class="camera-placeholder" id="camera-placeholder">
+                                <i class="fa-solid fa-eye-dropper icon-upload-sensor"></i>
+                                <h4 data-key="scan_ready">Point Camera or Upload Photo</h4>
+                                <p style="font-size:10px; opacity:0.8; margin-top:4px;" data-key="scan_desc_helper">Drag and drop or select crop image file below to run BhoomiEye AI vision</p>
+                            </div>
+                            
+                            <!-- Video camera stream -->
+                            <video id="live-video" autoplay playsinline class="hidden"></video>
+                            
+                            <!-- Local file preview -->
+                            <img id="uploaded-image-preview" class="hidden" alt="Crop Image View">
+                            
+                            <!-- High tech rotating target circle hud -->
+                            <div class="eye-hud-overlay" id="eye-hud">
+                                <svg viewBox="0 0 120 120" class="hud-svg">
+                                    <!-- Rotating outer dial -->
+                                    <circle cx="60" cy="60" r="48" class="hud-ring-outer"></circle>
+                                    <!-- Dashed targeting ring -->
+                                    <circle cx="60" cy="60" r="38" class="hud-ring-dashed" stroke-dasharray="10 5"></circle>
+                                    <!-- Crosshair lines -->
+                                    <line x1="60" y1="12" x2="60" y2="24" class="hud-cross-line"></line>
+                                    <line x1="60" y1="96" x2="60" y2="108" class="hud-cross-line"></line>
+                                    <line x1="12" y1="60" x2="24" y2="60" class="hud-cross-line"></line>
+                                    <line x1="96" y1="60" x2="108" y2="60" class="hud-cross-line"></line>
+                                    <!-- Inner targeting crop node -->
+                                    <circle cx="60" cy="60" r="8" class="hud-ring-dot"></circle>
+                                </svg>
+                            </div>
+
+                            <!-- Laser sweep -->
+                            <div class="scan-laser hidden" id="scan-laser"></div>
+                            
+                            <!-- Scan state loader -->
+                            <div class="scan-progress-overlay hidden" id="scan-progress-box">
+                                <div class="progress-spinner"></div>
+                                <span id="scan-progress-text" data-key="hud_scanning">Initializing Scanner...</span>
+                            </div>
+
+                            <div class="scanner-hud">
+                                <span class="hud-item"><i class="fa-solid fa-crosshairs"></i> BhoomiEye AI Vision v2.5</span>
+                                <span class="hud-item" id="gps-indicator"><i class="fa-solid fa-location-crosshairs"></i> GPS Active</span>
+                            </div>
+                        </div>
+
+                        <!-- Scanner controls -->
+                        <div class="scan-controls">
+                            <button id="toggle-camera-btn" class="scan-btn-secondary">
+                                <i class="fa-solid fa-video"></i>
+                                <span data-key="cam_live">Live Cam</span>
+                            </button>
+                            
+                            <div class="capture-button-outer" id="trigger-scan-btn">
+                                <div class="capture-button-inner"></div>
+                            </div>
+                            
+                            <label class="scan-btn-secondary file-upload-label" id="file-uploader-box">
+                                <input type="file" id="file-scanner-input" accept="image/*" style="display: none;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span data-key="cam_upload">Upload</span>
+                            </label>
+                        </div>
+
+                        <!-- Quick Templates selection -->
+                        <div class="quick-samples-section">
+                            <h4 data-key="scan_sample_title">Quick Test Templates (Touch to Test AI)</h4>
+                            <div class="samples-scroll">
+                                <div class="sample-card" data-sample="tomato_blight">
+                                    <div class="sample-thumb tomato-thumb"></div>
+                                    <span data-key="sample_tomato">Tomato Blight</span>
+                                </div>
+                                <div class="sample-card" data-sample="rice_healthy">
+                                    <div class="sample-thumb rice-thumb"></div>
+                                    <span data-key="sample_rice">Healthy Rice</span>
+                                </div>
+                                <div class="sample-card" data-sample="wheat_rust">
+                                    <div class="sample-thumb wheat-thumb"></div>
+                                    <span data-key="sample_wheat">Wheat Rust</span>
+                                </div>
+                                <div class="sample-card" data-sample="corn_nitrogen">
+                                    <div class="sample-thumb corn-thumb"></div>
+                                    <span data-key="sample_corn">Corn Nutrient Def.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Crop Select prompt dialog modal (shown for custom uploaded images) -->
+                        <div class="crop-select-dialog hidden" id="crop-select-dialog">
+                            <h4 data-key="select_crop_title">Confirm Crop Type for AI Scan</h4>
+                            <select id="user-uploaded-crop-type" class="soil-select select-light">
+                                <option value="tomato_blight">Tomato (Tomato)</option>
+                                <option value="rice_healthy">Rice (Paddy)</option>
+                                <option value="wheat_rust">Wheat (Wheat)</option>
+                                <option value="corn_nitrogen">Corn (M кукуруза)</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm btn-block" id="btn-confirm-upload-scan" data-key="btn_run_ai">Run AI Vision Diagnostics</button>
+                        </div>
+
+                        <!-- Results Panel -->
+                        <div class="scan-results-panel hidden" id="scan-results-panel">
+                            <div class="result-header">
+                                <div class="result-title-block">
+                                    <span class="health-indicator-badge success" id="res-health-badge">85% Health</span>
+                                    <h3 id="res-crop-name">Tomato (Solanum lycopersicum)</h3>
+                                    <div class="issue-name" id="res-issue-title">Late Blight Infestation</div>
+                                </div>
+                                <button class="speech-btn" id="speak-report-btn">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-section-grid">
+                                <div class="report-card-item">
+                                    <label data-key="rep_type">Growth Stage & Crop Type</label>
+                                    <p id="res-growth">Flowering Stage | Seedling Quality: High</p>
+                                </div>
+                                <div class="report-card-item">
+                                    <label data-key="rep_cause">Causes / Origin</label>
+                                    <p id="res-cause">Cool wet weather spreads spores of Phytophthora infestans fungus.</p>
+                                </div>
+                                <div class="report-card-item full-width">
+                                    <label data-key="rep_organic">Organic Control (Recommended)</label>
+                                    <p id="res-organic"><i class="fa-solid fa-leaf text-success"></i> Spray neem oil mixture (5ml/L) or copper oxychloride solution every 7 days during high humidity.</p>
+                                </div>
+                                <div class="report-card-item full-width">
+                                    <label data-key="rep_chemical">Chemical Treatment</label>
+                                    <p id="res-chemical">Apply Metalaxyl or Mancozeb fungicide spray immediately in infected sectors.</p>
+                                </div>
+                                <div class="report-card-item">
+                                    <label data-key="rep_fertilizer">Fertilizer Recommendation</label>
+                                    <p id="res-fertilizer">Add calcium-based foliar fertilizer to strengthen plant cell walls.</p>
+                                </div>
+                                <div class="report-card-item">
+                                    <label data-key="rep_recovery">Estimated Recovery Time</label>
+                                    <p id="res-recovery">10 - 14 Days</p>
+                                </div>
+                            </div>
+
+                            <div class="result-footer-actions">
+                                <button class="btn btn-save" id="save-report-btn"><i class="fa-solid fa-floppy-disk"></i> <span data-key="rep_save">Save Report Offline</span></button>
+                                <button class="btn btn-share" id="buy-fertilizer-shortcut"><i class="fa-solid fa-cart-shopping"></i> <span data-key="rep_buy">Buy Treat Stock</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. SOIL & WATER COMBINED VIEW -->
+                <section id="soil-screen" class="view-screen">
+                    <div class="soil-layout">
+                        <!-- Part A: Soil Analyzer -->
+                        <div class="dashboard-card">
+                            <h3 data-key="soil_header"><i class="fa-solid fa-seedling text-primary"></i> Analyze Soil & Land</h3>
+                            <p class="section-hint" data-key="soil_hint">Slide values to simulate soil chemical analyzer results:</p>
+                            
+                            <div class="soil-sliders">
+                                <div class="slider-group">
+                                    <div class="slider-labels">
+                                        <span data-key="soil_ph_lbl">Soil pH (Acidity)</span>
+                                        <span class="slider-val" id="ph-val-display">6.5</span>
+                                    </div>
+                                    <input type="range" id="input-ph" min="4.0" max="9.0" step="0.1" value="6.5">
+                                    <div class="slider-ticks">
+                                        <span>4.0 (Acidic)</span>
+                                        <span>6.5 (Neutral)</span>
+                                        <span>9.0 (Alkaline)</span>
+                                    </div>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-labels">
+                                        <span data-key="soil_moist_lbl">Moisture Level (%)</span>
+                                        <span class="slider-val" id="moist-val-display">45%</span>
+                                    </div>
+                                    <input type="range" id="input-moisture" min="10" max="90" step="5" value="45">
+                                    <div class="slider-ticks">
+                                        <span>Dry (10%)</span>
+                                        <span>Optimal (50%)</span>
+                                        <span>Wet (90%)</span>
+                                    </div>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-labels">
+                                        <span data-key="soil_nitrogen_lbl">NPK Chemical Profile</span>
+                                        <span class="slider-val" id="npk-val-display">Medium</span>
+                                    </div>
+                                    <select id="input-npk" class="soil-select">
+                                        <option value="low" data-key="npk_low">Low NPK (Needs Fertilizer)</option>
+                                        <option value="medium" selected data-key="npk_med">Medium NPK (Standard Soil)</option>
+                                        <option value="high" data-key="npk_high">High NPK (Fertile Soil)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button id="btn-calc-soil" class="btn btn-primary btn-block"><i class="fa-solid fa-compass-drafting"></i> <span data-key="soil_btn">Generate Land Report</span></button>
+                        </div>
+
+                        <!-- Soil Report output -->
+                        <div class="scan-results-panel hidden" id="soil-results-panel">
+                            <div class="result-header">
+                                <div class="result-title-block">
+                                    <span class="health-indicator-badge success" id="soil-suit-badge">High Suitability</span>
+                                    <h3 data-key="soil_rep_title">Land Quality Analysis</h3>
+                                </div>
+                            </div>
+
+                            <div class="report-section-grid">
+                                <div class="report-card-item">
+                                    <label data-key="soil_rep_ph">pH Evaluation</label>
+                                    <p id="res-soil-ph">6.5 pH - Excellent. Neutral soil ideal for maximum crop nutrient absorption.</p>
+                                </div>
+                                <div class="report-card-item">
+                                    <label data-key="soil_rep_fertility">Fertility Level</label>
+                                    <p id="res-soil-fertility">NPK: Medium. Organic additions suggested for cash crops.</p>
+                                </div>
+                                <div class="report-card-item full-width">
+                                    <label data-key="soil_rep_crops">Recommended Crops</label>
+                                    <p id="res-soil-crops">Paddy (Rice), Corn, Tomato, Chickpeas, and Cotton</p>
+                                </div>
+                                <div class="report-card-item full-width">
+                                    <label data-key="soil_rep_rotation">Crop Rotation Suggestion</label>
+                                    <p id="res-soil-rotation">After harvesting Rice, plant Chickpeas (Legumes) to fix nitrogen levels in the soil naturally.</p>
+                                </div>
+                                <div class="report-card-item">
+                                    <label data-key="soil_rep_yield">Expected Yield Boost</label>
+                                    <p id="res-soil-yield">+18% with crop rotation</p>
+                                </div>
+                                <div class="report-card-item">
+                                    <label data-key="soil_rep_profit">Profit Potential</label>
+                                    <p id="res-soil-profit">High - Estimated ₹1.8 Lakh per acre</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Part B: Irrigation Planner -->
+                        <div class="dashboard-card mt-15">
+                            <div class="advice-header text-primary">
+                                <i class="fa-solid fa-droplet"></i>
+                                <h3 data-key="water_system_title">Smart Water Calculator</h3>
+                            </div>
+                            <p class="section-hint" data-key="water_hint">Input crop details to compute exact liters per acre needed today:</p>
+                            
+                            <div class="water-forms">
+                                <div class="form-row">
+                                    <label data-key="water_crop_select">Select Crop</label>
+                                    <select id="water-crop" class="soil-select">
+                                        <option value="rice" selected data-key="crop_rice">Rice (Paddy)</option>
+                                        <option value="tomato" data-key="crop_tomato">Tomato</option>
+                                        <option value="wheat" data-key="crop_wheat">Wheat</option>
+                                        <option value="corn" data-key="crop_corn">Corn</option>
+                                        <option value="cotton" data-key="crop_cotton">Cotton</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <label data-key="water_soil_select">Select Soil Type</label>
+                                    <select id="water-soil" class="soil-select">
+                                        <option value="clay" data-key="soil_clay">Clay Soil (Holds moisture longest)</option>
+                                        <option value="loamy" selected data-key="soil_loamy">Loamy Soil (Optimal balance)</option>
+                                        <option value="sandy" data-key="soil_sandy">Sandy Soil (Drains fast, dry)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <label data-key="water_weather_sim">Current Climate (Simulated Temp)</label>
+                                    <div class="water-temp-control">
+                                        <input type="range" id="water-temp" min="15" max="45" value="32">
+                                        <span id="water-temp-label">32°C</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="btn-calc-water" class="btn btn-primary btn-block"><i class="fa-solid fa-calculator"></i> <span data-key="water_btn">Calculate Irrigation Water</span></button>
+                        </div>
+
+                        <!-- Water recommendation output card -->
+                        <div class="water-output-card hidden" id="water-output-card">
+                            <div class="water-val-circle">
+                                <i class="fa-solid fa-glass-water-droplet"></i>
+                                <div>
+                                    <span class="water-qty" id="water-liters">3,400 L</span>
+                                    <span class="water-unit" data-key="water_per_acre">per acre / day</span>
+                                </div>
+                            </div>
+
+                            <div class="water-stats-sheet">
+                                <div class="stat-sheet-row">
+                                    <span class="stat-sheet-lbl" data-key="irrigation_time">Best Irrigation Window</span>
+                                    <span class="stat-sheet-val text-primary" id="water-time">6:00 AM - 8:00 AM</span>
+                                </div>
+                                <div class="stat-sheet-row">
+                                    <span class="stat-sheet-lbl" data-key="water_frequency">Watering Frequency</span>
+                                    <span class="stat-sheet-val" id="water-freq">Once in 2 days</span>
+                                </div>
+                                <div class="stat-sheet-row">
+                                    <span class="stat-sheet-lbl" data-key="water_savings">AI Water Saving Tip</span>
+                                    <span class="stat-sheet-val text-success" id="water-saving-tip">Use Drip irrigation to reduce evaporation loss by 35%.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. AI CHATBOT VIEW (Dedicated Conversational Interface) -->
+                <section id="chat-screen" class="view-screen">
+                    <div class="chat-container-layout">
+                        
+                        <!-- Chat message feed area -->
+                        <div class="chat-messages-area" id="chat-history-container">
+                            <div class="chat-bubble ai">
+                                <span class="bubble-sender" data-key="voice_ai">BhoomiEye</span>
+                                <p class="bubble-text" data-key="chat_welcome_speech">Hello! I am your BhoomiEye Assistant. How can I help you today? You can ask me questions about leaf diseases, seeds, fertilizer doses, or planting season.</p>
+                                <button class="chat-bubble-speech-btn"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Quick Suggestion Chips -->
+                        <div class="chat-chips-container">
+                            <button class="chat-suggest-chip" data-question="What fertilizer is best for wheat?" data-key="chip_wheat_fert">Wheat Fertilizer</button>
+                            <button class="chat-suggest-chip" data-question="How do I cure tomato late blight disease?" data-key="chip_tomato_blight">Tomato Blight</button>
+                            <button class="chat-suggest-chip" data-question="What crop rotation is best for clay soil?" data-key="chip_rotation">Clay Crop Rotation</button>
+                            <button class="chat-suggest-chip" data-question="What is the price of paddy in Bhopal Mandi?" data-key="chip_paddy_price">Paddy Mandi Price</button>
+                        </div>
+
+                        <!-- Bottom Message input bar -->
+                        <div class="chat-input-bar">
+                            <button class="chat-mic-btn" id="chat-mic-btn" title="Speak question">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <input type="text" id="chat-input-field" data-key="chat_placeholder" placeholder="Ask a question about farming...">
+                            <button class="chat-send-btn" id="chat-send-btn" title="Send message">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. MARKET MANDI & STORE VIEW -->
+                <section id="market-screen" class="view-screen">
+                    <div class="market-layout">
+                        <!-- Part A: Mandi Prices -->
+                        <div class="dashboard-card demand-alert">
+                            <div class="demand-header">
+                                <i class="fa-solid fa-fire-flame-curved icon-hot"></i>
+                                <span class="hot-badge" data-key="mkt_hot">HOT TREND</span>
+                            </div>
+                            <h3 data-key="mkt_recommendation_title">AI Seasonal High Profit Crop</h3>
+                            <p data-key="mkt_recommendation_desc">Based on summer soil pH 6.4, low rain warning, and current Delhi Mandi indexes, Chickpea and Sunflower Seeds will generate 25% higher profit margins than Rice this cycle.</p>
+                        </div>
+
+                        <!-- Mandi price search -->
+                        <div class="dashboard-card">
+                            <div class="card-header-flex">
+                                <h3 data-key="mkt_mandi_prices">Mandi Live Price Index</h3>
+                                <input type="text" id="mandi-search" class="search-box" placeholder="Search crops...">
+                            </div>
+                            <div class="mandi-table-container">
+                                <table class="mandi-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-key="th_crop">Crop</th>
+                                            <th data-key="th_mandi">Mandi</th>
+                                            <th data-key="th_price">Price / Qtl</th>
+                                            <th data-key="th_trend">Trend</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mandi-prices-body">
+                                        <!-- Rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Profit Calculator -->
+                        <div class="dashboard-card">
+                            <h3 data-key="mkt_profit_est">Farming Profit Estimator</h3>
+                            <div class="estimator-form">
+                                <div class="form-row">
+                                    <label data-key="mkt_est_acres">Cultivated Land (Acres)</label>
+                                    <input type="number" id="est-acres" class="soil-select" value="2" min="1">
+                                </div>
+                                <div class="form-row">
+                                    <label data-key="mkt_est_crop">Select Crop to Estimate</label>
+                                    <select id="est-crop" class="soil-select">
+                                        <option value="rice" data-key="crop_rice">Rice (Paddy)</option>
+                                        <option value="tomato" data-key="crop_tomato">Tomato</option>
+                                        <option value="wheat" data-key="crop_wheat">Wheat</option>
+                                        <option value="chickpea" data-key="crop_chickpea">Chickpeas</option>
+                                        <option value="sunflower" data-key="crop_sunflower">Sunflower</option>
+                                    </select>
+                                </div>
+                                <button id="btn-calc-profit" class="btn btn-accent btn-block"><i class="fa-solid fa-hand-holding-dollar"></i> <span data-key="mkt_est_btn">Estimate Crop Profits</span></button>
+                            </div>
+
+                            <div class="estimator-result hidden" id="profit-est-result">
+                                <div class="est-grid">
+                                    <div class="est-item">
+                                        <span class="est-lbl" data-key="est_cost">Total Cost (Seeds/Fert/Irrigation)</span>
+                                        <span class="est-val text-danger" id="est-total-cost">₹18,000</span>
+                                    </div>
+                                    <div class="est-item">
+                                        <span class="est-lbl" data-key="est_revenue">Est. Market Value Revenue</span>
+                                        <span class="est-val text-success" id="est-total-rev">₹78,000</span>
+                                    </div>
+                                </div>
+                                <div class="est-final">
+                                    <span class="est-lbl" data-key="est_net_profit">Estimated Net Profit</span>
+                                    <span class="est-val-main text-primary" id="est-net-profit">₹60,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Part B: Marketplace (Buy/Sell inputs) -->
+                        <div class="dashboard-card mt-15">
+                            <div class="store-tabs">
+                                <button class="store-tab-btn active" id="tab-buy" data-tab="store-buy"><i class="fa-solid fa-bag-shopping"></i> <span data-key="st_buy_tab">Buy Inputs</span></button>
+                                <button class="store-tab-btn" id="tab-sell" data-tab="store-sell"><i class="fa-solid fa-tags"></i> <span data-key="st_sell_tab">Sell Produce</span></button>
+                            </div>
+
+                            <div id="store-buy" class="store-tab-content">
+                                <div class="cart-header-indicator">
+                                    <span class="cart-title"><i class="fa-solid fa-cart-shopping"></i> <span data-key="cart_title">Your Seed Cart</span></span>
+                                    <span class="cart-badge-count" id="cart-count">0 Items</span>
+                                </div>
+                                <div class="store-grid" id="store-products-list">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <div id="store-sell" class="store-tab-content hidden">
+                                <form id="sell-offer-form" class="estimator-form">
+                                    <div class="form-row">
+                                        <label data-key="sell_crop_name">Select Crop to Sell</label>
+                                        <select id="sell-crop" class="soil-select">
+                                            <option value="Rice (Paddy)">Rice (Paddy)</option>
+                                            <option value="Wheat">Wheat</option>
+                                            <option value="Tomato">Tomato</option>
+                                            <option value="Potatoes">Potatoes</option>
+                                            <option value="Chickpeas">Chickpeas</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row">
+                                        <label data-key="sell_qty">Quantity (Quintals)</label>
+                                        <input type="number" id="sell-qty" class="soil-select" value="10" min="1">
+                                    </div>
+                                    <div class="form-row">
+                                        <label data-key="sell_price">Expected Price / Quintal (₹)</label>
+                                        <input type="number" id="sell-price" class="soil-select" value="2200">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-bullhorn"></i> <span data-key="sell_btn">Post to Mandi Marketplace</span></button>
+                                </form>
+
+                                <div class="wholesaler-list-header mt-15">
+                                    <h4 data-key="sell_wholesaler_inq">Active Wholesaler Buying Offers</h4>
+                                </div>
+                                <div class="wholesaler-list" id="wholesaler-offers-list">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. SAVED OFFLINE REPORTS VIEW (Triggered from header actions) -->
+                <section id="offline-screen" class="view-screen">
+                    <div class="offline-layout">
+                        <div class="dashboard-card">
+                            <div class="section-title-flex">
+                                <button class="btn-sub-back" id="btn-back-saved"><i class="fa-solid fa-arrow-left"></i></button>
+                                <h3 data-key="off_header">Saved Scanning Reports</h3>
+                            </div>
+                            <p class="section-hint" data-key="off_desc">These crop diagnoses and soil cards are cached in storage and accessible without network connection.</p>
+                            <div id="saved-reports-list" class="saved-reports-list">
+                                <p class="empty-state" data-key="off_empty">No reports saved yet. Go to the Scanner tab and save reports to view them offline.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. APP CONFIGURATION SETTINGS (Triggered from header actions) -->
+                <section id="settings-screen" class="view-screen">
+                    <div class="settings-layout">
+                        <div class="dashboard-card">
+                            <div class="section-title-flex">
+                                <button class="btn-sub-back" id="btn-back-settings"><i class="fa-solid fa-arrow-left"></i></button>
+                                <h3 data-key="settings_header">App Settings</h3>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h4 data-key="settings_lang_sec">Switch Language</h4>
+                                <div class="lang-grid-selector">
+                                    <button class="lang-grid-opt" data-lang="en">English</button>
+                                    <button class="lang-grid-opt" data-lang="hi">हिन्दी</button>
+                                    <button class="lang-grid-opt" data-lang="bn">বাংলা</button>
+                                    <button class="lang-grid-opt" data-lang="te">తెలుగు</button>
+                                    <button class="lang-grid-opt" data-lang="ta">தமிழ்</button>
+                                    <button class="lang-grid-opt" data-lang="mr">मराठी</button>
+                                    <button class="lang-grid-opt" data-lang="gu">ગુજરાતી</button>
+                                    <button class="lang-grid-opt" data-lang="pa">ਪੰਜਾਬੀ</button>
+                                    <button class="lang-grid-opt" data-lang="kn">ಕನ್ನಡ</button>
+                                    <button class="lang-grid-opt" data-lang="ml">മലയാളം</button>
+                                    <button class="lang-grid-opt" data-lang="or">ଓଡ଼ିଆ</button>
+                                    <button class="lang-grid-opt" data-lang="as">অসমীয়া</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-group mt-15">
+                                <h4 data-key="settings_voice_sec">Voice Assistant Settings</h4>
+                                <div class="setting-row">
+                                    <label data-key="set_voice_assist">Enable Audio Autoplay Advice</label>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="voice-autoplay-toggle" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-row">
+                                    <label data-key="set_voice_speed">Voice Speed Rate</label>
+                                    <input type="range" id="voice-speed" min="0.8" max="1.5" step="0.1" value="1.0">
+                                </div>
+                            </div>
+
+                            <div class="settings-group mt-15">
+                                <h4 data-key="set_connectivity">Simulate Internet Toggle</h4>
+                                <div class="setting-row">
+                                    <label data-key="set_offline_sim">Force Offline Mode (Simulate)</label>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="force-offline-toggle">
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Bottom Navigation Bar (5 tabs) -->
+            <nav class="app-nav">
+                <button class="nav-item" data-screen="dashboard-screen">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-key="nav_home">Home</span>
+                </button>
+                <button class="nav-item active" data-screen="scanner-screen">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span data-key="nav_scan">Scan Crop</span>
+                </button>
+                <button class="nav-item" data-screen="soil-screen">
+                    <i class="fa-solid fa-flask"></i>
+                    <span data-key="nav_soil_water">Soil & Water</span>
+                </button>
+                <button class="nav-item" data-screen="chat-screen">
+                    <i class="fa-solid fa-robot"></i>
+                    <span data-key="nav_chat">AI Chatbot</span>
+                </button>
+                <button class="nav-item" data-screen="market-screen">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span data-key="nav_market_mandi">Market Mandi</span>
+                </button>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>

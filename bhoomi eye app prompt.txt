@@ -1,0 +1,219 @@
+Create a modern AI-powered mobile application called “BhoomiEye AI” focused on smart agriculture and farmer assistance.
+
+The app should help farmers detect crop diseases, analyze soil and land quality, optimize water usage, improve farming productivity, and increase profits using AI, computer vision, image scanning, and smart analytics.
+
+This is NOT just a chatbot application. The core functionality should be based on scanning and analyzing crops, plants, trees, seeds, soil, and farming land using the mobile camera or uploaded images.
+
+The application should be simple, multilingual, farmer-friendly, and accessible for users with low technical knowledge.
+
+-----------------------------------
+MAIN FEATURES
+-----------------------------------
+
+1. AI Crop, Plant & Tree Scanner
+- Users can upload images or scan live using the mobile camera.
+- AI should identify:
+  - Crop type
+  - Plant type
+  - Tree type
+  - Seed quality
+  - Leaf diseases
+  - Pest attacks
+  - Nutrient deficiencies
+  - Plant health condition
+  - Growth stage
+
+- After scanning, the app should provide:
+  - Disease/problem explanation
+  - Causes of the issue
+  - Treatment suggestions
+  - Fertilizer recommendations
+  - Organic farming solutions
+  - Prevention methods
+  - Estimated recovery time
+
+- Results should be visual, easy to understand, and beginner-friendly.
+
+-----------------------------------
+
+2. AI Soil & Land Analysis
+- Users can scan soil or farming land.
+- AI should analyze:
+  - Soil quality
+  - Moisture level
+  - Fertility
+  - pH estimation
+  - Land suitability
+
+- AI should recommend:
+  - Best crops for that land
+  - Best farming season
+  - Crop rotation suggestions
+  - Organic farming possibilities
+  - Water requirements
+  - Expected yield
+  - Profit potential
+
+-----------------------------------
+
+3. Smart Water Recommendation System
+- Based on:
+  - Crop type
+  - Soil condition
+  - Weather data
+  - Temperature
+  - Moisture levels
+
+- AI should calculate:
+  - Exact water requirement
+  - Best irrigation timing
+  - Water-saving suggestions
+
+Goal:
+Reduce water wastage and improve crop health.
+
+-----------------------------------
+
+4. Smart Farmer Dashboard
+- Create a simple dashboard showing:
+  - Crop Health Score
+  - Soil Health Status
+  - Water Usage
+  - Disease Risk Level
+  - Fertility Condition
+  - Expected Yield
+  - Profit Prediction
+  - Farming Performance Score
+
+- Dashboard should help farmers understand:
+  - What they are doing wrong
+  - Why crop growth is poor
+  - Why production is decreasing
+  - What steps should be taken for improvement
+
+- Show:
+  - Simple charts
+  - Color indicators
+  - Visual warnings
+  - AI-based recommendations
+
+-----------------------------------
+
+5. Farmer Profit & Market Intelligence
+- Show:
+  - High-demand crops
+  - Market trends
+  - Seasonal recommendations
+  - Nearby mandi prices
+  - Profit estimation
+  - Selling opportunities
+
+- AI should recommend which crops can generate better profits for that particular land and season.
+
+-----------------------------------
+
+6. Multi-Language Support
+- Entire app should support multiple languages.
+- Users should be able to switch language with one click.
+
+Supported languages:
+- English
+- Hindi
+- Bengali
+- Telugu
+- Tamil
+- Marathi
+- Gujarati
+- Punjabi
+- Kannada
+- Malayalam
+- Odia
+- Assamese
+
+- Everything should translate automatically:
+  - Menus
+  - Dashboard
+  - AI reports
+  - Recommendations
+  - Alerts
+  - Voice assistance
+
+-----------------------------------
+
+7. Voice-Based Assistance
+- Users should be able to:
+  - Speak questions
+  - Use voice commands
+  - Hear AI recommendations in their selected language
+
+This feature should help users with low literacy.
+
+-----------------------------------
+
+8. Weather & Disaster Alerts
+- Provide:
+  - Rain alerts
+  - Flood warnings
+  - Heatwave warnings
+  - Drought predictions
+  - Storm alerts
+
+- Suggest actions farmers should take before weather changes affect crops.
+
+-----------------------------------
+
+9. Marketplace Integration
+- Allow farmers to:
+  - Sell crops
+  - Buy seeds and fertilizers
+  - Connect with buyers and wholesalers
+
+-----------------------------------
+
+10. Offline Support
+- Basic features and previous reports should work even with low internet connectivity.
+
+-----------------------------------
+
+UI/UX REQUIREMENTS
+-----------------------------------
+
+- Clean and modern design
+- Green agriculture-themed interface
+- Large buttons
+- Minimal text
+- Voice navigation support
+- Android-first design
+- Dark mode and light mode
+- Easy navigation for village farmers
+
+-----------------------------------
+
+TECHNOLOGY REQUIREMENTS
+-----------------------------------
+
+Use:
+- Artificial Intelligence (AI)
+- Machine Learning
+- Computer Vision
+- Image Recognition
+- OCR Technology
+- Weather APIs
+- GPS Integration
+- Cloud Database
+- Voice Recognition
+
+-----------------------------------
+
+FINAL GOAL
+-----------------------------------
+
+Build a powerful AI-driven agriculture ecosystem that helps farmers:
+- Detect problems instantly
+- Improve farming decisions
+- Save water
+- Reduce crop losses
+- Increase productivity
+- Improve profits
+
+The app should combine advanced AI technology with a very simple and farmer-friendly experience.
