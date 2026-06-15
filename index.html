@@ -72,6 +72,9 @@
                         </div>
                     </div>
                     <div class="header-actions">
+                        <button id="header-speaker-toggle" class="header-btn active-speaker" title="Toggle Audio Autoplay">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
                         <button id="theme-toggle" class="header-btn" title="Toggle Dark/Light Mode">
                             <i class="fa-solid fa-moon"></i>
                         </button>
@@ -115,6 +118,15 @@
                         </div>
                     </div>
 
+                    <!-- Dynamic Scanned Crop Alert Banner -->
+                    <div class="dashboard-card alert-banner-card hidden" id="scanned-crop-alert-banner">
+                        <div class="alert-title">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <strong id="scanned-crop-alert-title">Disease Alert</strong>
+                        </div>
+                        <p id="scanned-crop-alert-desc" class="alert-body">Crop disease details.</p>
+                    </div>
+
                     <!-- Quick Scanner Banner Card -->
                     <div class="dashboard-card quick-scanner-banner" id="dash-quick-scan-btn" style="cursor: pointer;">
                         <div class="quick-scan-left">
@@ -127,6 +139,25 @@
                         <i class="fa-solid fa-chevron-right scan-banner-arrow" style="color:var(--emerald-green); font-size:16px;"></i>
                     </div>
 
+                    <!-- Last Scanned Crop Status Card -->
+                    <div class="dashboard-card last-scan-card hidden" id="last-scan-status-card" style="cursor: pointer;">
+                        <div class="card-header" style="margin-bottom: 8px;">
+                            <h3 style="font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; margin:0;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--emerald-green);"></i> <span data-key="dash_last_scan_title">Last Scanned Crop</span></h3>
+                            <span class="badge" id="last-scan-badge">85% Health</span>
+                        </div>
+                        <div class="last-scan-details" style="display:flex; align-items:center; gap:12px;">
+                            <img src="app-icon.jpg" id="last-scan-thumb" style="width:48px; height:48px; border-radius:10px; object-fit:cover; border:1px solid var(--border-color);">
+                            <div style="flex:1;">
+                                <h4 id="last-scan-crop-name" style="font-size:14px; font-weight:700; color:var(--text-main);">Tomato</h4>
+                                <p id="last-scan-issue-name" style="font-size:11px; color:var(--text-sub); margin-top:2px;">Late Blight Infestation</p>
+                                <span id="last-scan-date" style="font-size:10px; color:var(--text-sub); opacity:0.8; display:block; margin-top:2px;">2026-06-15</span>
+                            </div>
+                            <button class="speech-btn" id="last-scan-speak-btn" style="background:none; border:none; color:var(--emerald-green); cursor:pointer; font-size:16px; width:36px; height:36px; display:flex; justify-content:center; align-items:center; border-radius:50%; background-color:rgba(30,173,71,0.1);">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Farming Performance Score -->
                     <div class="dashboard-card score-card">
                         <h3 data-key="dash_perf_score">Farming Performance Score</h3>
@@ -134,11 +165,11 @@
                             <div class="score-ring">
                                 <svg width="120" height="120" viewBox="0 0 120 120">
                                     <circle cx="60" cy="60" r="50" class="ring-bg"></circle>
-                                    <circle cx="60" cy="60" r="50" class="ring-val" stroke-dasharray="314" stroke-dashoffset="62"></circle>
+                                    <circle cx="60" cy="60" r="50" class="ring-val" id="score-ring-val" stroke-dasharray="314" stroke-dashoffset="62"></circle>
                                 </svg>
                                 <div class="score-text">
-                                    <span class="number">80</span>
-                                    <span class="label" data-key="score_good">Good</span>
+                                    <span class="number" id="score-number-val">80</span>
+                                    <span class="label" id="score-label-val" data-key="score_good">Good</span>
                                 </div>
                             </div>
                             <div class="score-insights">
@@ -156,28 +187,28 @@
                         <div class="metric-item">
                             <div class="metric-icon primary"><i class="fa-solid fa-heart-pulse"></i></div>
                             <div class="metric-data">
-                                <span class="m-val">88%</span>
+                                <span class="m-val" id="metric-crop-health-val">88%</span>
                                 <span class="m-label" data-key="metric_crop_health">Crop Health</span>
                             </div>
                         </div>
                         <div class="metric-item">
                             <div class="metric-icon success"><i class="fa-solid fa-seedling"></i></div>
                             <div class="metric-data">
-                                <span class="m-val">pH 6.4</span>
+                                <span class="m-val" id="metric-soil-ph-val">pH 6.4</span>
                                 <span class="m-label" data-key="metric_soil_ph">Soil pH</span>
                             </div>
                         </div>
                         <div class="metric-item">
                             <div class="metric-icon info"><i class="fa-solid fa-droplet"></i></div>
                             <div class="metric-data">
-                                <span class="m-val">52%</span>
+                                <span class="m-val" id="metric-soil-moist-val">52%</span>
                                 <span class="m-label" data-key="metric_soil_moist">Moisture</span>
                             </div>
                         </div>
                         <div class="metric-item">
                             <div class="metric-icon accent"><i class="fa-solid fa-chart-line"></i></div>
                             <div class="metric-data">
-                                <span class="m-val">+12%</span>
+                                <span class="m-val" id="metric-yield-val">+12%</span>
                                 <span class="m-label" data-key="metric_yield">Est. Yield</span>
                             </div>
                         </div>
@@ -206,7 +237,7 @@
                         <div class="profit-highlight">
                             <i class="fa-solid fa-indian-rupee-sign"></i>
                             <div>
-                                <span class="p-num">₹1,45,200</span>
+                                <span class="p-num" id="dash-profit-val">₹1,45,200</span>
                                 <span class="p-label" data-key="dash_projected_profit">Predicted Net Profit</span>
                             </div>
                         </div>
@@ -263,6 +294,14 @@
                             <div class="scan-progress-overlay hidden" id="scan-progress-box">
                                 <div class="progress-spinner"></div>
                                 <span id="scan-progress-text" data-key="hud_scanning">Initializing Scanner...</span>
+                            </div>
+
+                            <!-- Empty Scan Warning Overlay -->
+                            <div id="scan-empty-warning" class="scan-warning-overlay hidden">
+                                <i class="fa-solid fa-triangle-exclamation warning-icon-glowing"></i>
+                                <h4 data-key="warning_photo_req" style="margin-top:10px; font-weight:700;">Photo Input Required</h4>
+                                <p data-key="warning_photo_desc" style="font-size:11px; opacity:0.8; margin-top:4px; margin-bottom:12px;">Please turn on Live Cam or Upload a crop photo first.</p>
+                                <button id="btn-close-warning" class="btn btn-accent btn-sm" style="padding: 6px 16px; font-size:12px; border-radius:12px; font-weight:600;">OK</button>
                             </div>
 
                             <div class="scanner-hud">

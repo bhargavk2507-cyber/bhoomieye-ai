@@ -1270,3 +1270,78 @@ body.dark-theme .btn-sub-back {
 .camera-viewport {
     cursor: pointer;
 }
+
+/* --- Dashboard Scan Sync & Speaker Mute Additions --- */
+.header-btn.active-speaker {
+    color: var(--emerald-green);
+    border-color: var(--emerald-green);
+    background-color: rgba(30, 173, 71, 0.1);
+}
+body.dark-theme .header-btn.active-speaker {
+    color: var(--neon-light);
+    border-color: var(--neon-green);
+    background-color: rgba(132, 204, 22, 0.15);
+}
+
+.scan-warning-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(10, 20, 12, 0.94);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+    z-index: 30;
+    color: white;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.warning-icon-glowing {
+    font-size: 38px;
+    color: #f59e0b; /* amber warning */
+    animation: warningPulse 1.5s infinite;
+}
+
+@keyframes warningPulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.5)); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.8)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.5)); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-banner-card {
+    border-left: 5px solid var(--border-color);
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    animation: slideDown 0.3s ease-out;
+}
+
+.alert-banner-card.warning-state {
+    border-left: 5px solid #ef4444;
+    background-color: rgba(239, 68, 68, 0.08);
+}
+body.dark-theme .alert-banner-card.warning-state {
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+.alert-banner-card.success-state {
+    border-left: 5px solid var(--emerald-green);
+    background-color: rgba(30, 173, 71, 0.08);
+}
+body.dark-theme .alert-banner-card.success-state {
+    background-color: rgba(30, 173, 71, 0.15);
+}
+
+.last-scan-card {
+    border-top: 3px solid var(--emerald-green);
+    animation: slideDown 0.3s ease-out;
+}

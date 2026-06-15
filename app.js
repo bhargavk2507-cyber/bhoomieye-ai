@@ -126,8 +126,26 @@ const TRANSLATIONS = {
         chip_tomato_blight: "Tomato Blight",
         chip_rotation: "Clay Crop Rotation",
         chip_paddy_price: "Paddy Mandi Price",
-        select_crop_title: "Confirm Crop Type for AI Scan",
-        btn_run_ai: "Run AI Vision Diagnostics"
+        btn_run_ai: "Run AI Vision Diagnostics",
+        score_excellent: "Excellent",
+        score_warning: "Warning",
+        score_fair: "Fair",
+        score_good: "Good",
+        alert_tomato_title: "Late Blight Alert",
+        alert_tomato_desc: "High humidity detected. Tomato Late Blight infection confirmed. Prune leaves and apply copper fungicide.",
+        alert_rice_title: "Healthy Paddy",
+        alert_rice_desc: "Paddy growth is optimal. Maintain current water standing levels at 5cm.",
+        alert_wheat_title: "Stripe Rust Alert",
+        alert_wheat_desc: "Yellow stripe rust spores detected on wheat leaf. Spray Propiconazole fungicide immediately.",
+        alert_corn_title: "Nutrient Deficiency Alert",
+        alert_corn_desc: "Severe nitrogen shortage detected in corn leaf. Apply side-dressing of urea.",
+        tip_tomato: "Tomato Blight detected. Spray copper soap fungicides or neem oil mixture every 7 days.",
+        tip_rice: "Paddy condition is excellent. Keep organic cow manure compost applications active.",
+        tip_wheat: "Stripe Rust detected. Spray solution of fermented curd and water (1:10 ratio) or liquid seaweed extract.",
+        tip_corn: "Nitrogen Deficiency detected. Spread well-rotted vermicompost or side-dress urea.",
+        dash_last_scan_title: "Last Scanned Crop",
+        warning_photo_req: "Photo Input Required",
+        warning_photo_desc: "Please turn on Live Cam or Upload a crop photo first."
     },
     hi: {
         tagline: "स्मार्ट किसान सहायक",
@@ -251,8 +269,26 @@ const TRANSLATIONS = {
         chip_tomato_blight: "टमाटर झुलसा",
         chip_rotation: "चिकनी मिट्टी चक्र",
         chip_paddy_price: "धान मंडी भाव",
-        select_crop_title: "तस्वीर की फसल की पुष्टि करें",
-        btn_run_ai: "एआई विज़न जांच शुरू करें"
+        btn_run_ai: "एआई विज़न जांच शुरू करें",
+        score_excellent: "उत्कृष्ट",
+        score_warning: "चेतावनी",
+        score_fair: "ठीक",
+        score_good: "अच्छा",
+        alert_tomato_title: "झुलसा रोग की चेतावनी",
+        alert_tomato_desc: "उच्च नमी पाई गई। टमाटर लेट ब्लाइट संक्रमण की पुष्टि हुई। पत्तियाँ काटें और कवकनाशी छिड़कें।",
+        alert_rice_title: "स्वस्थ धान",
+        alert_rice_desc: "धान की वृद्धि उत्तम है। पानी का स्तर 5 सेंटीमीटर बनाए रखें।",
+        alert_wheat_title: "पीला रतुआ चेतावनी",
+        alert_wheat_desc: "गेहूं के पत्ते पर पीला रतुआ पाया गया। तुरंत प्रोपिकोनाज़ोल कवकनाशी का छिड़काव करें।",
+        alert_corn_title: "पोषक तत्वों की कमी",
+        alert_corn_desc: "मक्के के पत्ते में गंभीर नाइट्रोजन की कमी। यूरिया का छिड़काव करें।",
+        tip_tomato: "टमाटर झुलसा मिला। हर 7 दिनों में कॉपर साबुन कवकनाशी या नीम के तेल का छिड़काव करें।",
+        tip_rice: "धान की स्थिति उत्कृष्ट है। जैविक गोबर खाद का प्रयोग जारी रखें।",
+        tip_wheat: "पीला रतुआ मिला। छाछ और पानी का घोल (1:10 अनुपात) या समुद्री शैवाल का छिड़काव करें।",
+        tip_corn: "नाइट्रोजन की कमी मिली। वर्मीकम्पोस्ट डालें या यूरिया का प्रयोग करें।",
+        dash_last_scan_title: "पिछला स्कैन पीक",
+        warning_photo_req: "तस्वीर आवश्यक है",
+        warning_photo_desc: "कृपया पहले लाइव कैमरा चालू करें या फसल की फोटो अपलोड करें।"
     },
     bn: {
         tagline: "স্মার্ট কৃষক সাহায্যকারী",
@@ -376,8 +412,26 @@ const TRANSLATIONS = {
         chip_tomato_blight: "টমেটো ব্লাইট",
         chip_rotation: "এঁটেল মাটি চক্র",
         chip_paddy_price: "ধানের বাজার দর",
-        select_crop_title: "ছবির ফসলের ধরন নিশ্চিত করুন",
-        btn_run_ai: "এআই ভিশন বিশ্লেষণ শুরু করুন"
+        btn_run_ai: "এআই ভিশন বিশ্লেষণ শুরু করুন",
+        score_excellent: "চমৎকার",
+        score_warning: "সতর্কতা",
+        score_fair: "মোটামুটি",
+        score_good: "ভালো",
+        alert_tomato_title: "লেট ব্লাইট সতর্কতা",
+        alert_tomato_desc: "অতিরিক্ত আর্দ্রতা। টমেটো লেট ব্লাইট রোগ সনাক্ত হয়েছে। পাতা ছাঁটাই করুন ও ছত্রাকনাশক দিন।",
+        alert_rice_title: "সুস্থ ধান",
+        alert_rice_desc: "ধানের বৃদ্ধি চমৎকার। ৫ সেমি জল ধরে রাখুন।",
+        alert_wheat_title: "গম মরচে সতর্কতা",
+        alert_wheat_desc: "গমের পাতায় হলুদ মরচে সনাক্ত হয়েছে। অবিলম্বে প্রোপিকোনাজোল ছত্রাকনাশক ছিটান।",
+        alert_corn_title: "পুষ্টির অভাব সতর্কতা",
+        alert_corn_desc: "ভুট্টায় নাইট্রোজেনের তীব্র অভাব। ইউরিয়া সার প্রয়োগ করুন।",
+        tip_tomato: "টমেটো ব্লাইট সনাক্ত। প্রতি ৭ দিনে কপার সোপ বা নিম তেল ছিটান।",
+        tip_rice: "ধানের অবস্থা চমৎকার। জৈব গোবর সারের প্রয়োগ সচল রাখুন।",
+        tip_wheat: "হলুদ মরচে সনাক্ত। গাঁজন করা দই ও জলের মিশ্রণ (১:১০ অনুপাত) ছিটান।",
+        tip_corn: "নাইট্রোজেনের অভাব সনাক্ত। কেঁচো সার বা ইউরিয়া সার দিন।",
+        dash_last_scan_title: "সর্বশেষ স্ক্যান করা ফসল",
+        warning_photo_req: "ছবি দেওয়া আবশ্যক",
+        warning_photo_desc: "অনুগ্রহ করে আগে লাইভ ক্যামেরা চালু করুন বা ফসলের ছবি আপলোড করুন।"
     },
     // Mirror fallback tables for minor regional languages
     te: { tagline: "స్మార్ట్ రైతు సహాయకుడు", nav_home: "హోమ్", nav_scan: "స్కాన్", nav_soil_water: "నేల & నీరు", nav_chat: "చాట్‌బాట్", nav_market_mandi: "మండి బజార్" },
@@ -492,6 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initOnboardingSplash();
     initNavigation();
     initTheme();
+    initVoiceAutoplay();
     initCameraScanner();
     initSoilWaterCalculator();
     initAIChatbot();
@@ -782,15 +837,33 @@ function initCameraScanner() {
 
     // Capture button trigger scanning overlay
     triggerScanBtn.addEventListener('click', () => {
-        // If uploader box has image active, scan it. Else pick a default random template
+        // If uploader box has image active, scan it.
         if (!previewImg.classList.contains('hidden')) {
             const templateKey = document.getElementById('user-uploaded-crop-type').value;
             runAIEyeScan(SCAN_TEMPLATES[templateKey]);
-        } else {
+        } else if (localMediaStream !== null) {
+            // Live camera stream is active! Simulate capturing the current frame
             const keys = Object.keys(SCAN_TEMPLATES);
             const randKey = keys[Math.floor(Math.random() * keys.length)];
             runAIEyeScan(SCAN_TEMPLATES[randKey]);
+        } else {
+            // Both are inactive. Block empty scans and show warning modal
+            const warning = document.getElementById('scan-empty-warning');
+            if (warning) {
+                warning.classList.remove('hidden');
+            }
         }
+    });
+
+    // Close button for empty scan warning
+    document.getElementById('btn-close-warning').addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent triggering uploader viewport click
+        document.getElementById('scan-empty-warning').classList.add('hidden');
+    });
+
+    // Prevent clicking overlay background from opening file uploader
+    document.getElementById('scan-empty-warning').addEventListener('click', (e) => {
+        e.stopPropagation();
     });
 
     // Save report button offline caching
@@ -868,11 +941,18 @@ function runAIEyeScan(report) {
     setTimeout(() => {
         progressBox.classList.add('hidden');
         laser.classList.add('hidden');
-        displayScanResult(report);
+        updateDashboardWithScan(report);
+        displayScanResult(report, false); // Update details in scanner but keep panel hidden
+        
+        // Auto navigate back to dashboard
+        const homeNav = document.querySelector('.nav-item[data-screen="dashboard-screen"]');
+        if (homeNav) {
+            homeNav.click();
+        }
     }, 2500);
 }
 
-function displayScanResult(report) {
+function displayScanResult(report, showPanel = true) {
     const resultsPanel = document.getElementById('scan-results-panel');
     const badge = document.getElementById('res-health-badge');
     
@@ -895,12 +975,220 @@ function displayScanResult(report) {
     document.getElementById('res-fertilizer').textContent = report.fertilizer;
     document.getElementById('res-recovery').textContent = report.recovery;
 
-    resultsPanel.classList.remove('hidden');
-    resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (showPanel) {
+        resultsPanel.classList.remove('hidden');
+        resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        
+        if (voiceAutoplay) {
+            const talk = `${report.crop}. diagnosis: ${report.issue}. treatment: ${report.organic}`;
+            speakAdvice(talk);
+        }
+    } else {
+        resultsPanel.classList.add('hidden');
+    }
+}
+
+// 7b. DASHBOARD SCAN SYNC & SOUND CONTROLLER
+function initVoiceAutoplay() {
+    const headerToggle = document.getElementById('header-speaker-toggle');
+    const settingsToggle = document.getElementById('voice-autoplay-toggle');
+
+    // Load saved state
+    const saved = localStorage.getItem('bhoomi_voice_autoplay');
+    if (saved !== null) {
+        voiceAutoplay = saved === 'true';
+    }
+
+    const updateUI = () => {
+        if (voiceAutoplay) {
+            headerToggle.classList.add('active-speaker');
+            headerToggle.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+            settingsToggle.checked = true;
+        } else {
+            headerToggle.classList.remove('active-speaker');
+            headerToggle.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+            settingsToggle.checked = false;
+        }
+    };
+
+    updateUI();
+
+    headerToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        voiceAutoplay = !voiceAutoplay;
+        localStorage.setItem('bhoomi_voice_autoplay', voiceAutoplay);
+        updateUI();
+    });
+
+    settingsToggle.addEventListener('change', () => {
+        voiceAutoplay = settingsToggle.checked;
+        localStorage.setItem('bhoomi_voice_autoplay', voiceAutoplay);
+        updateUI();
+    });
+}
+
+function updateDashboardWithScan(report) {
+    let healthScore = 80;
+    let phVal = "pH 6.4";
+    let moistVal = "52%";
+    let yieldVal = "+12%";
+    let profitVal = "₹1,45,200";
+    let labelKey = "score_good";
+    let alertTitleKey = "alert_title";
+    let alertDescKey = "alert_desc";
+    let tipKey = "ai_advice_text";
+    let isHealthyState = true;
+
+    // Map template data to dashboard parameters
+    if (report.crop.includes("Tomato")) {
+        healthScore = 45;
+        phVal = "pH 5.8";
+        moistVal = "75%";
+        yieldVal = "-15%";
+        profitVal = "₹85,200";
+        labelKey = "score_warning";
+        alertTitleKey = "alert_tomato_title";
+        alertDescKey = "alert_tomato_desc";
+        tipKey = "tip_tomato";
+        isHealthyState = false;
+    } else if (report.crop.includes("Rice")) {
+        healthScore = 98;
+        phVal = "pH 6.4";
+        moistVal = "55%";
+        yieldVal = "+15%";
+        profitVal = "₹1,65,400";
+        labelKey = "score_excellent";
+        alertTitleKey = "alert_rice_title";
+        alertDescKey = "alert_rice_desc";
+        tipKey = "tip_rice";
+        isHealthyState = true;
+    } else if (report.crop.includes("Wheat")) {
+        healthScore = 60;
+        phVal = "pH 6.6";
+        moistVal = "45%";
+        yieldVal = "-10%";
+        profitVal = "₹1,12,000";
+        labelKey = "score_warning";
+        alertTitleKey = "alert_wheat_title";
+        alertDescKey = "alert_wheat_desc";
+        tipKey = "tip_wheat";
+        isHealthyState = false;
+    } else if (report.crop.includes("Corn")) {
+        healthScore = 55;
+        phVal = "pH 6.2";
+        moistVal = "40%";
+        yieldVal = "-8%";
+        profitVal = "₹98,500";
+        labelKey = "score_warning";
+        alertTitleKey = "alert_corn_title";
+        alertDescKey = "alert_corn_desc";
+        tipKey = "tip_corn";
+        isHealthyState = false;
+    }
+
+    // Update metrics elements
+    document.getElementById('metric-crop-health-val').textContent = healthScore + "%";
+    document.getElementById('metric-soil-ph-val').textContent = phVal;
+    document.getElementById('metric-soil-moist-val').textContent = moistVal;
+    document.getElementById('metric-yield-val').textContent = yieldVal;
+    document.getElementById('dash-profit-val').textContent = profitVal;
+
+    // Update Score gauge
+    document.getElementById('score-number-val').textContent = healthScore;
     
+    const labelEl = document.getElementById('score-label-val');
+    labelEl.setAttribute('data-key', labelKey);
+    
+    const scoreRing = document.getElementById('score-ring-val');
+    if (scoreRing) {
+        const dashOffset = 314 * (1 - healthScore / 100);
+        scoreRing.style.strokeDashoffset = dashOffset;
+        if (isHealthyState) {
+            scoreRing.style.stroke = "var(--emerald-green)";
+        } else {
+            scoreRing.style.stroke = "var(--danger)";
+        }
+    }
+
+    // Update AI tip
+    const adviceEl = document.getElementById('dynamic-advice');
+    adviceEl.setAttribute('data-key', tipKey);
+
+    // Update Alert Banner
+    const alertBanner = document.getElementById('scanned-crop-alert-banner');
+    const alertTitle = document.getElementById('scanned-crop-alert-title');
+    const alertDesc = document.getElementById('scanned-crop-alert-desc');
+
+    alertTitle.setAttribute('data-key', alertTitleKey);
+    alertDesc.setAttribute('data-key', alertDescKey);
+
+    if (isHealthyState) {
+        alertBanner.className = "dashboard-card alert-banner-card success-state";
+    } else {
+        alertBanner.className = "dashboard-card alert-banner-card warning-state";
+    }
+    alertBanner.classList.remove('hidden');
+
+    // Update Last Scanned Crop status card
+    const lastScanCard = document.getElementById('last-scan-status-card');
+    const lastScanBadge = document.getElementById('last-scan-badge');
+    const lastScanCrop = document.getElementById('last-scan-crop-name');
+    const lastScanIssue = document.getElementById('last-scan-issue-name');
+    const lastScanDate = document.getElementById('last-scan-date');
+
+    lastScanCrop.textContent = report.crop.split(' (')[0]; // Simplify name for summary card
+    lastScanIssue.textContent = report.issue.split(' (')[0];
+    lastScanBadge.textContent = report.health;
+    
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    const dateStr = now.toLocaleDateString(currentLanguage === 'en' ? 'en-US' : 'hi-IN');
+    lastScanDate.textContent = `${dateStr} | ${timeStr}`;
+
+    if (isHealthyState) {
+        lastScanBadge.className = "badge success";
+        lastScanBadge.style.backgroundColor = "rgba(30, 173, 71, 0.15)";
+        lastScanBadge.style.color = "var(--emerald-green)";
+    } else {
+        lastScanBadge.className = "badge warning";
+        lastScanBadge.style.backgroundColor = "rgba(239, 68, 68, 0.15)";
+        lastScanBadge.style.color = "var(--danger)";
+    }
+
+    lastScanCard.classList.remove('hidden');
+
+    // Last scan speak button handler
+    const lastScanSpeakBtn = document.getElementById('last-scan-speak-btn');
+    const newSpeakBtn = lastScanSpeakBtn.cloneNode(true);
+    lastScanSpeakBtn.parentNode.replaceChild(newSpeakBtn, lastScanSpeakBtn);
+    newSpeakBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const talkText = `${report.crop}. diagnosis: ${report.issue}. treatment: ${report.organic}`;
+        speakAdvice(talkText);
+    });
+
+    // Click handler to open full report details
+    lastScanCard.onclick = (e) => {
+        // If clicked speak button, let its handler deal with it
+        if (e.target.closest('#last-scan-speak-btn')) return;
+        
+        switchScreen('scanner-screen');
+        // Highlight the scanner nav item
+        const scanNav = document.querySelector('.nav-item[data-screen="scanner-screen"]');
+        if (scanNav) {
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            scanNav.classList.add('active');
+        }
+        displayScanResult(report, true);
+    };
+
+    // Apply translations
+    setAppLanguage(currentLanguage);
+
+    // TTS Autoplay
     if (voiceAutoplay) {
-        const talk = `${report.crop}. diagnosis: ${report.issue}. treatment: ${report.organic}`;
-        speakAdvice(talk);
+        const speakText = `${report.crop}. diagnosis: ${report.issue}. treatment: ${report.organic}`;
+        speakAdvice(speakText);
     }
 }
 
