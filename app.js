@@ -763,7 +763,11 @@ function initCameraScanner() {
                 toggleCamBtn.style.color = 'var(--neon-green)';
             } catch (err) {
                 console.error("Camera access failed:", err);
-                alert("Camera permission denied. Please click 'Upload' to scan photos directly.");
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    alert("Camera access requires a secure HTTPS connection on mobile devices. Please click 'Upload' to scan photos directly, or deploy the app to Netlify/GitHub Pages to test the Live Cam.");
+                } else {
+                    alert("Camera access failed or permission denied. Please allow camera permissions, or click 'Upload' to scan photos directly.");
+                }
             }
         }
     });
